@@ -3,9 +3,7 @@
  */
 package Translation_Marvel;
 
-/**
- * 
- */
+
 public class AVLTree {
 
 	private AVLNode root;
@@ -17,15 +15,25 @@ public class AVLTree {
 	public AVLTree() {
 		root = null;
 		count = 0;
-//		print("AVL Tree ready!");
+		System.out.println("AVL Tree created! Please enjoy the program!");
 	}
 	
+	/**
+	 * This method will call the add method in the AVL Tree class
+	 * @param User entered word
+	 */
 	public void add(KeyValue eng) {
-		root = add(eng, root); // maybe
+		root = add(eng, root);
+		//Increase the count of unique words in the AVL Tree
 		count += 1;
 	}
 	
-	//* TODO: Change the eng (and arabic) to be the right data */
+	/**
+	 * This method will add the word provided by the user (Recursive)
+	 * @param User entered word
+	 * @param Trees root
+	 * @return The root
+	 */
 	private AVLNode add(KeyValue key, AVLNode root) {
 		// if duplicate key, return false
 		// else add and return true
@@ -69,11 +77,12 @@ public class AVLTree {
 		return root;
 	}
 	
-	private AVLNode rightRotation(AVLNode root) {
-		/*AVLNode temp = root.left();
-		root.setLeft(temp.right());
-		temp.setRight(root);*/
-		
+	/**
+	 * This method will rotate the nodes around the specified root node in the right direction
+	 * @param Current root node
+	 * @return the new root node of the rotated nodes (not always the actual root of the tree)
+	 */
+	private AVLNode rightRotation(AVLNode root) {	
 		AVLNode temp = root.left();
 		AVLNode temp2 = temp.right();
 		
@@ -87,6 +96,11 @@ public class AVLTree {
 		return temp; 
 	}
 	
+	/**
+	 * This method will rotate the nodes around the specified root node in the left direction
+	 * @param Current root node
+	 * @return the new root node of the rotated nodes (not always the actual root of the tree)
+	 */
 	private AVLNode leftRotation(AVLNode root) {
 		AVLNode temp = root.right();
 		AVLNode temp2 = temp.left();
@@ -114,6 +128,11 @@ public class AVLTree {
 		return getHeight(root.left()) - getHeight(root.right());
 	}
 	
+	/**
+	 * This method will retrieve the height of the specified node
+	 * @param The node which the height of is needed
+	 * @return height of the node
+	 */
 	private int getHeight(AVLNode root) {
 		if (root == null) {
 			return 0;
@@ -121,7 +140,11 @@ public class AVLTree {
 		return root.height();
 	}
 	
-	
+	/**
+	 * This method will search the tree for a user specified word.
+	 * @param User entered word
+	 * @return the translations of the word or report the absence of the word from the dictionary
+	 */
 	public String search(String word)
 	{
 		AVLNode wordNode = findWord(root, word);
@@ -139,6 +162,12 @@ public class AVLTree {
 		return out;
 	}
 	
+	/**
+	 * This method will translate the word in the specified language
+	 * @param Word to  translate
+	 * @param Language to translate to
+	 * @return the translations of the word or report the absence of the word from the dictionary
+	 */
 	public String translate(String word, String lang)
 	{
 		String trans = "";
@@ -177,7 +206,7 @@ public class AVLTree {
 					addTo = wordNode.getData().hindi();
 					break;
 				default:
-					addTo = "BLANK No-Translation";
+					addTo = "Language Not Available";
 					break;
 			}
 			String[] justWord = addTo.split(" ");
@@ -186,9 +215,15 @@ public class AVLTree {
 		return trans;
 	}
 	
+	/**
+	 * This method will search the tree for the node containing the desired key
+	 * @param the node to be checked
+	 * @param key being searched for
+	 * @return the next node to check
+	 */
 	private AVLNode findWord(AVLNode nd, String key)
 	{
-		//key = key.toLowerCase();
+		key = key.toLowerCase();
 		if(nd == null)
 		{
 			return null;
@@ -210,11 +245,18 @@ public class AVLTree {
 
 	}
 	
+	/**
+	 * This method will call for the printInorder method in the AVLTree class
+	 */
 	public void printInorder() {
 		printInorder(root);
 	}
 	
-	// Just print keys...
+	/**
+	 * This method will print out the trees node keys in inorder style
+	 * @param The current node being checked
+	 * @return Null
+	 */
 	private void printInorder(AVLNode root) {
 		if (root == null) {
 			return;
@@ -225,10 +267,18 @@ public class AVLTree {
 		printInorder(root.right());
 	}
 	
+	/**
+	 * This method will call for the printPreorder method in the AVLTree class
+	 */
 	public void printPreorder() {
 		printPreorder(root);
 	}
 	
+	/**
+	 * This method will print out the trees node keys in preorder style
+	 * @param The current node being checked
+	 * @return Null
+	 */
 	private void printPreorder(AVLNode root) {
 		if (root == null) {
 			return;
@@ -239,10 +289,18 @@ public class AVLTree {
 		printPreorder(root.right());
 	}
 	
+	/**
+	 * This method will call for the printPostorder method in the AVLTree class
+	 */
 	public void printPostorder() {
 		printPostorder(root);
 	}
 	
+	/**
+	 * This method will print out the trees node keys in postorder style
+	 * @param The current node being checked
+	 * @return Null
+	 */
 	private void printPostorder(AVLNode root) {
 		if (root == null) {
 			return;
@@ -253,10 +311,18 @@ public class AVLTree {
 		System.out.print(root.getData().key() + " ");
 	}
 	
+	/**
+	 * This method will return the root node of the tree
+	 * @return Root of the tree
+	 */
 	public AVLNode root() {
 		return root;
 	}
 	
+	/**
+	 * This method will return the number of nodes in the tree
+	 * @return Number of nodes in tree
+	 */
 	public int count() {
 		return count;
 	}

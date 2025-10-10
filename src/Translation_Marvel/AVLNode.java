@@ -8,31 +8,66 @@ public class AVLNode {
 	private AVLNode right;
 	private int height;
 	
-	// TODO: Need constructors (empty, and with children)
-	public AVLNode(KeyValue entry) // TODO again, finish (VERY IMPORTANT!)
+	/**
+	 * Constructor
+	 * @param The keyValue object being added to the node
+	 * 
+	 */
+	public AVLNode(KeyValue entry)
 	{
-		this.data = entry; // Important: Note that this is only the key until you fix it
+		this.data = entry; 
 		this.height = 1;
 	}
 	
-	public AVLNode left() { // cut off "get" because data structures reasons
+	/**
+	 * This method will get the left node child of the node
+	 * @return the left child node of the the node;
+	 */
+	public AVLNode left() { 
 		return left;
 	}
+	
+	/**
+	 * This method will set the left child node of the node
+	 */
 	public void setLeft(AVLNode left) {
 		this.left = left;
 	}
+	
+	/**
+	 * This method will get the right node child of the node
+	 * @return the right child node of the the node;
+	 */
 	public AVLNode right() {
 		return right;
 	}
+	
+	/**
+	 * This method will set the right child node of the node
+	 */
 	public void setRight(AVLNode right) {
 		this.right = right;
 	}
-	public int height() { // cut off "get" for consistency, but its actually fine
+	
+	/**
+	 * This method will get the height of the node
+	 * @return the height of the node
+	 */
+	public int height() { 
 		return height;
 	}
+	
+	/**
+	 * This method will set the height of the node
+	 */
 	public void setHeight(int height) {
 		this.height = height;
 	}
+	
+	/**
+	 * This method will get the key value data of the node
+	 * @return the key value data of the node
+	 */
 	public KeyValue getData() {
 		return data;
 	}

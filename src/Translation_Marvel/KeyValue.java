@@ -14,6 +14,10 @@ public class KeyValue {
 	private String arabic;
 	private String hindi;
 	
+	/**
+	 * Constructor of KeyValue object
+	 * @param The list of words for parsing translations out to their respective language variables
+	 */
 	public KeyValue(String[] word_In)
 	{
 		key = word_In[0];
@@ -29,61 +33,97 @@ public class KeyValue {
 		hindi = word_In[9];
 	}
 	
+	/**
+	 * Retrieves key
+	 */
 	public String key()
 	{
 		return key;
 	}
 	
+	/**
+	 * Retrieves english word
+	 */
 	public String english()
 	{
 		return "English: " + english;
 	}
 	
+	/**
+	 * Retrieves korean word
+	 */
 	public String korean()
 	{
 		return "Korean: " + korean;
 	}
 	
+	/**
+	 * Retrieves german word
+	 */
 	public String german()
 	{
 		return "German: " + german;
 	}
 	
+	/**
+	 * Retrieves spanish word
+	 */
 	public String spanish()
 	{
 		return "Spanish: " + spanish;
 	}
 	
+	/**
+	 * Retrieves french word
+	 */
 	public String french()
 	{
 		return "French: " + french;
 	}
 	
+	/**
+	 * Retrieves japanese word
+	 */
 	public String japanese()
 	{
 		return "Japanese: " + japanese;
 	}
 	
+	/**
+	 * Retrieves mandarin word
+	 */
 	public String mandarin()
 	{
 		return " Mandarin: " + mandarin;
 	}
 	
+	/**
+	 * Retrieves russian word
+	 */
 	public String russian()
 	{
 		return " Russian: " + russian;
 	}
 	
+	/**
+	 * Retrieves arabic word
+	 */
 	public String arabic()
 	{
 		return "Arabic: " + arabic;
 	}
 	
+	/**
+	 * Retrieves hindi word
+	 */
 	public String hindi()
 	{
 		return "Hindi: " + hindi;
 	}
 	
+	/**
+	 * Retrieves all the translations of the key
+	 */
 	public String allValues()
 	{
 		String allValues = english() + ", " + korean() + ", " + german() + ", " + spanish() + ", " + french() + ", " + japanese() + ", " + mandarin() + ", " + russian() + ", " + arabic() + ", " + hindi(); 
